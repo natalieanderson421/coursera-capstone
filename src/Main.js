@@ -1,18 +1,16 @@
-import Hero from './Hero';
-import Specials from './Specials';
-import Testimonials from './Testimonials';
-import About from './About';
+import HomePage from './HomePage';
+import BookingPage from './BookingPage';
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 const Main = () => {
     return (
         <main>
-            <Hero/>
-
-            <Specials/>
-
-            <Testimonials/>
-
-            <About/>
+            
+            <Routes> 
+                <Route path="/" element={<HomePage/>}></Route>
+                <Route path="/booking" element={<BookingPage />}></Route>
+            </Routes>
+            
         </main>
     )
 }

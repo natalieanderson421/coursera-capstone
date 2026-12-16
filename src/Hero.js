@@ -7,7 +7,9 @@ const Hero = () => {
                 <h1 className="heading markazi no-margin">Little Lemon</h1>
                 <h2 className="markazi no-margin">Chicago</h2>
                 <p>We are a family owned Mediterranean restaurant, focused on traditional recipes served with a modern twist.</p>
-                <button className="primary">Reserve a Table</button>
+                <a href="/booking">
+                    <button className="primary">Reserve a Table</button>
+                </a>
             </article>
             
             
