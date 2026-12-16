@@ -134,6 +134,27 @@ button {
   margin: 1rem;
 }
 
+#about {
+  padding: 2rem;
+  display:grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  place-items: center;
+}
+
+.about-description {
+  grid-column: span 1;
+  max-width: 25rem;
+}
+
+.about-image {
+  grid-column: span 1;
+  max-width:15rem;
+  object-fit:cover;
+  border-radius: 12px;
+}
+
+
 #specials {
  margin: 2rem;
 }
@@ -206,10 +227,12 @@ button {
   grid-column: span 1;
 }
 
-#about {
 
+
+
+.light-text {
+  color: rgb(94, 94, 94);
 }
-
 .heading {
   color: #F4CE14;
 }
@@ -273,9 +296,17 @@ button.primary:hover {
 
   .testimonial-grid {
     grid-template-columns: repeat(2, 1fr);
-  
   }
-  
+
+  #about {
+    display:flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .about-image {
+    max-width: 30rem;
+  }
 }
 
 @media (min-width: 1000px) {
