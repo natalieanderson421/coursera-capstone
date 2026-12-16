@@ -5,7 +5,31 @@ const Footer = () => {
         <footer>
             <img src={Logo} alt="logo" height="50rem" width="100rem"/>
 
-            <section>Contact Us</section>
+            <section>
+                <h3>Doormat Navigation</h3>
+                <p>Home</p>
+                <p>About</p>
+                <p>Menu</p>
+                <p>Reservations</p>
+                <p>Order Online</p>
+                <p>Login</p>
+            </section>
+
+            <section>
+                <h3>Contact</h3>
+                <p>Address</p>
+                <p>Phone Number</p>
+                <p>Email</p>
+            </section>
+
+            <section>
+                <h3>Social Media Links</h3>
+                <p>Instagram</p>
+                <p>X</p>
+                <p>Facebook</p>
+            </section>
+
+
         </footer>
     
     )

@@ -1,7 +1,16 @@
 
 
 const Testimonials = () => {
-    return <section>Testimonials</section>
+    return (
+    <section id="testimonials">
+        <h1 className="markazi">Testimonials</h1>
+        <div>Card</div>
+        <div>Card</div>
+        <div>Card</div>
+        <div>Card</div>
+    </section>
+
+    )
 }
 
 
