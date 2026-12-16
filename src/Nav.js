@@ -9,9 +9,11 @@ const Nav = () => {
 
     return (
         <>
-            <button className="nav-button" onClick={handleButtonClick}><img className="button-icon" src={hamburger} alt="hamburger icon" /></button>
+            <button className="nav-button" onClick={handleButtonClick}>
+                <img className="button-icon" src={hamburger} alt="hamburger icon" />
+                </button>
             <nav className={`nav-bar ${isActive ? "active" : ""}`}>
-
+                
                 <ul className="nav-list">
                     <li><a href="/">Home</a></li>
                     <li><a href="/">About</a></li>
