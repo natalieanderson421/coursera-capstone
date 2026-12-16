@@ -12,6 +12,14 @@ main {
   display: grid;
 }
 
+.attr {
+  font-size:smaller;
+  color: rgb(155, 154, 154);
+  text-decoration: none;
+}
+.attr:hover {
+  color: blue;
+}
 
 header {
   display: flex;
@@ -22,11 +30,29 @@ header {
 
 footer {
   display: flex;
-  justify-content: space-around;
-  align-items: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: top;
   font-size:small;
+  padding-top: 2rem;
+  margin-top:2rem;
+  padding: 2rem;
 }
 
+footer img {
+  max-width: 10rem;
+}
+
+footer a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
 button {
   padding: 1rem 1.5rem 1rem 1.5rem;
   border: none;
@@ -36,7 +62,11 @@ button {
   cursor: pointer
 }
 
-
+footer section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
 
 .nav-button {
   width: 2.5rem;
@@ -307,6 +337,16 @@ button.primary:hover {
   .about-image {
     max-width: 30rem;
   }
+
+  footer {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  footer img {
+  max-width:25rem;
+
+}
 }
 
 @media (min-width: 1000px) {
