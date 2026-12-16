@@ -1,36 +1,131 @@
 
+/* Mobile-first */
+
 
 body {
   /* font-family: 'Markazi Text Variable', serif; */
   font-family: 'Karla Variable', sans-serif;
-  margin-left: 10rem;
-  margin-right: 10rem;
-  color: rgb(41, 41, 41);
+  margin: 0;
 }
 
-header, footer {
+main {
+  display: grid;
+}
+
+header {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   align-items: center;
+  position: relative;
 }
 
-footer { 
+footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
   font-size:small;
 }
 
+button {
+  padding: 1rem 1.5rem 1rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+}
 
-nav {
+.nav-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background: rgb(241, 240, 240);
   display: flex;
-  justify-content: space-evenly;
-  gap: 2rem;
+  justify-content: center;
+  align-items: center;
 }
 
-nav a {
+.nav-button:hover {
+  background: rgb(226, 225, 225);
+}
+
+.button-icon {
+  width: 100%;
+  height:100%;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap:1.5rem;
+  flex-direction: column;
+  margin:0;
+  padding:0;
+}
+
+.nav-list a {
   text-decoration: none;
-  color: rgb(41, 41, 41)
+  color: inherit;
 }
 
-nav a:hover {
-  color: #495E57;
+.nav-list a:hover {
   text-decoration: underline;
+}
+
+.nav-bar {
+  display: none;
+}
+
+.nav-bar.active {
+  position: absolute;
+  display: block;
+  top:100%;
+  right:0;
+  padding: 1.5rem;
+  border-radius: 5px;
+  background: lightgray;
+}
+
+
+@media (min-width: 800px) {
+
+  .nav-button {
+    display: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+  }
+
+  /* show navbar at top of desktop view, active or not */
+  .nav-bar, .nav-bar.active {
+    display: block;
+    position:static;
+    padding:0;
+    margin:0;
+    background: transparent;
+  }
+}
+
+#hero {
+  height: 20rem;
+  background: #495E57;
+  display: flex;
+  justify-content: center;
+  align-items:center;
+  color: white;
+  margin:0;
+}
+
+.heading {
+  color: #F4CE14;
+}
+
+.markazi {
+    font-family: 'Markazi Text Variable', serif;
+}
+
+button.primary {
+  background: #F4CE14;
+  color: black;
+  font-weight: bold;
 }

@@ -4,7 +4,7 @@ import Logo from './images/Logo.svg';
 const Header = () => {
     return (
         <header>
-            <img src={Logo} alt="logo" height="100rem" width="200rem"/>
+            <img src={Logo} alt="Little Lemon logo" height="100rem" width="200rem"/>
             <Nav />
         </header>
     )
