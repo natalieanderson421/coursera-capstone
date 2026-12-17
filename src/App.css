@@ -236,7 +236,7 @@ footer section {
   margin:0;
 }
 
-.price-label {
+.price-label, .error {
   color: red;
 }
 
@@ -311,6 +311,14 @@ button.primary:hover {
   text-decoration: underline;
 }
 
+button:disabled {
+  background: lightgray;
+  color: black;
+  cursor:default;
+}
+button:disabled:hover {
+  text-decoration: none;
+}
 
 
 

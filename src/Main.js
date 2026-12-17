@@ -1,48 +1,25 @@
+
+
 import HomePage from './HomePage';
 import BookingPage from './BookingPage';
 import ConfirmedBooking from './ConfirmedBooking.js';
 import { Route, Routes, useNavigate } from 'react-router-dom'
 import { useReducer, useState, useEffect } from 'react';
+import { fetchAPI, submitAPI } from './api';
 
-const seededRandom = function (seed) {
-    var m = 2**35 - 31;
-    var a = 185852;
-    var s = seed % m;
-    return function () {
-        return (s = s * a % m) / m;
-    };
+export function initializeTimes() {
+    return fetchAPI(new Date());
 }
 
-const fetchAPI = function(date) {
-    let result = [];
-    let random = seededRandom(date.getDate());
-
-    for(let i = 17; i <= 23; i++) {
-        if(random() < 0.5) {
-            result.push(i + ':00');
-        }
-        if(random() < 0.5) {
-            result.push(i + ':30');
-        }
-    }
-    return result;
-    
-};
-const submitAPI = function(formData) {
-    return true;
-};
-
+export function updateTimes(state, action) {
+    return fetchAPI(new Date(action.payload));
+}
 
 const Main = () => {
     const navigate = useNavigate();
     const [availableTimes, availableTimesDispatch] = useReducer(updateTimes, initializeTimes());
 
-    function initializeTimes() {
-        return fetchAPI(new Date());
-    }
-    function updateTimes(state, action) {
-        return fetchAPI(new Date(action.payload));
-    }
+    
     const [bookings, setBookings] = useState(() => {
     try {
         const saved = localStorage.getItem('little-lemon-bookings');
