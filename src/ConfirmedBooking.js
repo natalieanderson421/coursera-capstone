@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 const ConfirmedBooking = () => {
     const location = useLocation();
     const submission = location.state || {};
-    console.log(submission);
 
     return (
 

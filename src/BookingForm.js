@@ -1,9 +1,10 @@
 // import { useState } from "react";
 import { useFormik, Formik} from 'formik';
 import * as Yup from 'yup';
-
+import { useEffect } from 'react';
 const BookingForm = (props) => {
     const occasions = ["", "Birthday", "Anniversary"];
+    const dispatch = props.availableTimesDispatch;
 
     const formik = useFormik({
         initialValues: {
@@ -22,11 +23,12 @@ const BookingForm = (props) => {
             numGuests: Yup.number().min(1, "At least one guest is required").max(10, "We can accomodate a maximum of 10 guests").required("Required"),
         }),
     });
-    function handleDateChange(e) {
-        //setResDate(e.target.value);
-        formik.handleChange(e);
-        props.availableTimesDispatch({type: "dateChanged", payload: e.target.value});
-    }
+  
+    useEffect(() => {
+        if (formik.values.resDate) {
+            dispatch({ type: 'dateChanged', payload: formik.values.resDate });
+        }
+    }, [formik.values.resDate, dispatch]);
 
     return(
         <>
@@ -38,7 +40,7 @@ const BookingForm = (props) => {
                     <h1 className="no-margin">Book Now</h1>
                     <div>
                         <label htmlFor="resDate">Choose date</label>
-                        <input aria-label="Select date for booking" type="date" id="resDate" name="resDate" {...formik.getFieldProps("resDate")} onChange={handleDateChange}/>
+                        <input aria-label="Select date for booking" type="date" id="resDate" name="resDate" {...formik.getFieldProps("resDate")}/>
                         {Boolean(formik.touched.resDate && formik.errors.resDate) && <p className="error">{formik.errors.resDate}</p>}
                     </div>
                     <div>
