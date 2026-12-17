@@ -17,13 +17,20 @@ const BookingForm = (props) => {
 
     function handleSubmit(e) {
         e.preventDefault();
-        setResDate(new Date());
-        setResTime(props.availableTimes ? props.availableTimes[0] : undefined);
-        setNumGuests(1);
-        setOccasion('');
+
+        props.submitForm({
+            resDate: resDate,
+            resTime: resTime,
+            numGuests: numGuests,
+            occasion: occasion
+        });
+        // setResDate(new Date());
+        // setResTime(props.availableTimes ? props.availableTimes[0] : undefined);
+        // setNumGuests(1);
+        // setOccasion('');
         //console.log("Submit");
     }
-    
+
     return(
         <>
 
@@ -31,7 +38,7 @@ const BookingForm = (props) => {
 
             <form onSubmit={handleSubmit}>
                 <div style={{display: "flex", flexDirection: "column", gap: "2rem"}}>
-                    <h1 style={{fontSize: "large", fontWeight: "bold"}}>Book Now</h1>
+                    <h1 className="no-margin">Book Now</h1>
                     <div>
                         <label htmlFor="resDate">Choose date</label>
                         <input type="date" id="resDate" name="resDate" value={resDate} onChange={handleDateChange} required/>

@@ -263,11 +263,31 @@ footer section {
 }
 
 .form-area {
-  padding: 2rem;
   border-radius: 12px;
   width: 100%;
   display: flex;
   justify-content: center;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.confirmation-page {
+  display: flex;
+  width:100%;
+  justify-content: center;
+  align-items:center;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.confirmation-details {
+  display: flex;
+  flex-direction: column;
+}
+.confirmation-page span {
+  display: inline-flex;
+  align-items:center;
+  justify-content: left;
+  gap: 1rem;
 }
 
 .light-text {
