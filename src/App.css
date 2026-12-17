@@ -320,6 +320,10 @@ button:disabled:hover {
   text-decoration: none;
 }
 
+form label {
+  margin-right: 1rem;
+}
+
 
 
 
