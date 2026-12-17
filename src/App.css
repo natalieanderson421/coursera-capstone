@@ -54,13 +54,14 @@ footer a:hover {
   text-decoration: underline;
 }
 button {
-  padding: 1rem 1.5rem 1rem 1.5rem;
+  padding: 1rem 1.5rem 1rem 1.5rem !important;
   border: none;
   border-radius: 12px;
   width: fit-content;
   height: fit-content;
   cursor: pointer
 }
+
 
 footer section {
   display: flex;
@@ -122,6 +123,10 @@ footer section {
   color: white;
 }
 
+.input {
+  padding: 1 rem;
+  border-radius: 2px;
+}
 
 .white-section {
   background: white;
@@ -257,7 +262,13 @@ footer section {
   grid-column: span 1;
 }
 
-
+.form-area {
+  padding: 2rem;
+  border-radius: 12px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
 
 .light-text {
   color: rgb(94, 94, 94);

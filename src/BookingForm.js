@@ -1,54 +1,67 @@
 import { useState } from "react";
-import { Formik, Form, Field, ErrorMessage } from 'formik';
-import * as Yup from 'yup';
+
+
 
 const BookingForm = (props) => {
-
-    const [resDate, setResDate] = useState(undefined);
+    const occasions = ["", "Birthday", "Anniversary"];
+    const [resDate, setResDate] = useState(new Date());
     const [resTime, setResTime] = useState(undefined);
     const [numGuests, setNumGuests] = useState(1);
     const [occasion, setOccasion] = useState('');
 
     function handleDateChange(e) {
+
         setResDate(e.target.value);
-        props.availableTimesDispatch({type: "dateChanged"})
+        props.availableTimesDispatch({type: "dateChanged", payload: resDate});
     }
 
-    function onSubmit(e) {
+    function handleSubmit(e) {
         e.preventDefault();
-        // console.log("Submit");
+        setResDate(new Date());
+        setResTime(props.availableTimes ? props.availableTimes[0] : undefined);
+        setNumGuests(1);
+        setOccasion('');
+        //console.log("Submit");
     }
-
+    
     return(
-        <Formik>
-            <Form onSubmit={onSubmit}>
-                <div>
-                    <label htmlFor="res-date">Choose date</label>
-                    <Field type="date" id="res-date" onChange={handleDateChange}/>
-                </div>
-                <div>
-                    <label htmlFor="res-time">Choose time</label>
-                    <Field as="select" id="res-time" onChange={(e) => setResTime(e.target.value)}>
-                        {props.availableTimes.map((t) => <option value={t} key={t}>{t}</option>)}
-                    </Field>
-                </div>
-                <div>
-                    <label htmlFor="num-guests">Number of guests</label>
-                    <Field type="number" value={numGuests} min="1" max="10" id="num-guests" onChange={(e) => setNumGuests(e.target.value)}/>
+        <>
+
+        <div className="form-area gray-section">
+
+            <form onSubmit={handleSubmit}>
+                <div style={{display: "flex", flexDirection: "column", gap: "2rem"}}>
+                    <h1 style={{fontSize: "large", fontWeight: "bold"}}>Book Now</h1>
+                    <div>
+                        <label htmlFor="resDate">Choose date</label>
+                        <input type="date" id="resDate" name="resDate" value={resDate} onChange={handleDateChange} required/>
+                    </div>
+                    <div>
+                        <label htmlFor="resTime">Choose time</label>
+                        <select id="resTime" onChange={(e) => setResTime(e.target.value)} value={resTime} required>
+                            {props.availableTimes.map((t) => <option value={t} key={t}>{t}</option>) }
+                        </select>
+                    </div>
+                    <div>
+                        <label htmlFor="numGuests">Number of guests</label>
+                        <input type="number" min="1" max="10" step="1" id="num-guests" value={numGuests} onChange={(e) => setNumGuests(e.target.value)} required/>
+                    </div>
+                    <div>
+                        <label htmlFor="occasion">Occasion</label>
+                        <select id="occasion" onChange={(e) => setOccasion(e.target.value)} value={occasion}>
+                            {occasions.map((o) => <option value={o} key={o}>{o}</option>)}
+                        </select>
+                    </div>
+                    <button className="primary" type="submit">Make your reservation</button>
 
                 </div>
-                <div>
-                    <label htmlFor="occasion">Occasion</label>
-                    <Field as="select" id="occasion" onChange={(e) => setOccasion(e.target.value)}>
-                        <option value=""></option>
-                        <option value="Birthday">Birthday</option>
-                        <option value="Anniversary">Anniversary</option>
-                    </Field>
-                </div>
 
-                <button className="primary" type="submit">Make your reservation</button>
-            </Form>
-        </Formik>
+
+            </form>
+        </div>
+            
+    </>
+
    )
 }
 
